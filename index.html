@@ -1,38 +1,987 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="dark">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="A small multilingual independent web journal.">
-    <title>Notes</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="system/style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#030508" />
+  <meta name="description" content="Dastan Medetbekov" />
+  <title>DASTAN MEDETBEKOV</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cinzel (haunting sharp serif) & JetBrains Mono (cold telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=JetBrains+Mono:wght@200;300;400&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-abyss: #020407;
+      --bg-midnight: #060b13;
+      --ice-pale: #dce8f5;
+      --ice-cyan: #8ab0d4;
+      --ice-dim: #3d5269;
+      --frost-border: rgba(175, 208, 242, 0.14);
+      --frost-glow: rgba(145, 192, 238, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      background-color: var(--bg-abyss);
+      color: var(--ice-pale);
+      font-family: 'JetBrains Mono', monospace;
+      cursor: crosshair;
+    }
+
+    /* Film Grain Overlay for Eerie Analog Texture */
+    .noise-overlay {
+      position: fixed;
+      inset: -50%;
+      width: 200%;
+      height: 200%;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+      animation: grainShift 6s steps(8) infinite;
+    }
+
+    @keyframes grainShift {
+      0%, 100% { transform: translate(0, 0); }
+      20% { transform: translate(-3%, 2%); }
+      40% { transform: translate(2%, -4%); }
+      60% { transform: translate(-4%, -2%); }
+      80% { transform: translate(3%, 3%); }
+    }
+
+    /* Heavy Claustrophobic Vignette & Screen-Edge Frost */
+    .vignette-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 15;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 28%, rgba(3, 6, 11, 0.65) 68%, rgba(1, 2, 4, 0.96) 100%),
+        linear-gradient(to bottom, rgba(1, 3, 6, 0.85) 0%, transparent 22%, transparent 78%, rgba(1, 2, 5, 0.92) 100%);
+      box-shadow: inset 0 0 130px rgba(0, 0, 0, 0.95), inset 0 0 45px rgba(130, 175, 220, 0.04);
+    }
+
+    /* Subtle Horizontal Cold Fog Layers */
+    .fog-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      overflow: hidden;
+    }
+
+    .fog-layer {
+      position: absolute;
+      width: 200%;
+      height: 100%;
+      top: 0;
+      left: -50%;
+      background: radial-gradient(ellipse at 50% 60%, rgba(110, 145, 180, 0.045) 0%, rgba(30, 48, 68, 0.02) 45%, transparent 75%);
+      filter: blur(40px);
+      animation: fogDrift 26s ease-in-out infinite alternate;
+    }
+
+    .fog-layer-2 {
+      top: 15%;
+      background: radial-gradient(ellipse at 35% 75%, rgba(145, 185, 220, 0.035) 0%, transparent 65%);
+      animation: fogDrift2 19s ease-in-out infinite alternate;
+    }
+
+    @keyframes fogDrift {
+      0% { transform: translateX(-12%) scaleY(0.95); opacity: 0.4; }
+      50% { opacity: 0.75; }
+      100% { transform: translateX(12%) scaleY(1.1); opacity: 0.35; }
+    }
+
+    @keyframes fogDrift2 {
+      0% { transform: translateX(14%) scaleX(1.05); opacity: 0.3; }
+      100% { transform: translateX(-14%) scaleX(0.95); opacity: 0.7; }
+    }
+
+    /* Main Title Styling & Eerie Flicker / Chromatic Chill */
+    .title-serif {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.34em;
+      text-indent: 0.34em;
+      color: #e4eef8;
+      text-shadow:
+        0 0 28px rgba(155, 198, 240, 0.16),
+        0 0 2px rgba(220, 235, 252, 0.35);
+      transition: text-shadow 0.7s cubic-bezier(0.16, 1, 0.3, 1), color 0.7s ease, transform 0.7s ease;
+      animation: subtleHypothermia 9s infinite;
+    }
+
+    .title-serif:hover {
+      color: #ffffff;
+      text-shadow:
+        -2px 0 1px rgba(120, 195, 255, 0.45),
+        2px 0 1px rgba(70, 105, 155, 0.45),
+        0 0 38px rgba(175, 215, 255, 0.35),
+        0 0 80px rgba(120, 175, 230, 0.2);
+    }
+
+    @keyframes subtleHypothermia {
+      0%, 92%, 94%, 96%, 100% {
+        opacity: 0.94;
+        transform: translate(0, 0);
+        filter: blur(0px);
+      }
+      93% {
+        opacity: 0.62;
+        transform: translate(-0.8px, 0.3px);
+        filter: blur(0.6px);
+      }
+      95% {
+        opacity: 0.82;
+        transform: translate(0.9px, -0.3px);
+      }
+      95.5% {
+        opacity: 0.45;
+        filter: blur(1px);
+      }
+    }
+
+    /* Ghostly Frost Portal Buttons */
+    .portal-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      padding: 1.15rem 1.6rem;
+      background: linear-gradient(135deg, rgba(10, 17, 28, 0.55) 0%, rgba(4, 8, 14, 0.78) 100%);
+      border: 1px solid var(--frost-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow: hidden;
+      transition:
+        border-color 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        background 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Sweeping Ice Glint on Hover */
+    .portal-link::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 85%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(185, 220, 255, 0.08),
+        rgba(220, 240, 255, 0.18),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: left 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+      pointer-events: none;
+    }
+
+    /* Corner Frost Needles */
+    .corner-needle {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-color: rgba(185, 220, 255, 0.35);
+      transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+    .needle-tl { top: -1px; left: -1px; border-top: 1px solid; border-left: 1px solid; }
+    .needle-tr { top: -1px; right: -1px; border-top: 1px solid; border-right: 1px solid; }
+    .needle-bl { bottom: -1px; left: -1px; border-bottom: 1px solid; border-left: 1px solid; }
+    .needle-br { bottom: -1px; right: -1px; border-bottom: 1px solid; border-right: 1px solid; }
+
+    .portal-link:hover {
+      border-color: rgba(195, 228, 255, 0.48);
+      background: linear-gradient(135deg, rgba(16, 28, 44, 0.72) 0%, rgba(7, 13, 22, 0.9) 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 14px 38px -10px rgba(0, 0, 0, 0.9),
+        0 0 28px -4px rgba(135, 188, 240, 0.16),
+        inset 0 0 18px rgba(170, 212, 255, 0.06);
+    }
+
+    .portal-link:hover::before {
+      left: 140%;
+    }
+
+    .portal-link:hover .corner-needle {
+      width: 14px;
+      height: 14px;
+      border-color: rgba(225, 242, 255, 0.85);
+      filter: drop-shadow(0 0 6px rgba(175, 220, 255, 0.7));
+    }
+
+    .portal-link:active {
+      transform: translateY(0px) scale(0.992);
+    }
+
+    .portal-arrow {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease, color 0.4s ease;
+    }
+
+    .portal-link:hover .portal-arrow {
+      transform: translate(4px, -4px);
+      opacity: 1;
+      color: #e6f2ff;
+    }
+
+    .portal-icon {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), filter 0.45s ease, color 0.45s ease;
+    }
+
+    .portal-link:hover .portal-icon {
+      transform: scale(1.08);
+      color: #e8f4ff;
+      filter: drop-shadow(0 0 8px rgba(165, 215, 255, 0.55));
+    }
+
+    /* Audio Visualizer Bars */
+    .sound-bar {
+      width: 1.5px;
+      background-color: rgba(185, 218, 250, 0.75);
+      transition: height 0.2s ease;
+    }
+    .sound-active .sound-bar-1 { animation: barPulse 1.1s infinite ease-in-out; }
+    .sound-active .sound-bar-2 { animation: barPulse 0.85s infinite ease-in-out 0.2s; }
+    .sound-active .sound-bar-3 { animation: barPulse 1.3s infinite ease-in-out 0.4s; }
+    .sound-active .sound-bar-4 { animation: barPulse 0.95s infinite ease-in-out 0.15s; }
+
+    @keyframes barPulse {
+      0%, 100% { height: 3px; opacity: 0.45; }
+      50% { height: 12px; opacity: 1; }
+    }
+
+    /* Subtle Entrance Animation */
+    .fade-in-cold {
+      opacity: 0;
+      transform: translateY(10px);
+      animation: emergeFromDark 1.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.25s; }
+    .delay-2 { animation-delay: 0.55s; }
+    .delay-3 { animation-delay: 0.85s; }
+    .delay-4 { animation-delay: 1.15s; }
+
+    @keyframes emergeFromDark {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive adjustments for smaller mobile screens */
+    @media (max-width: 640px) {
+      .title-serif {
+        letter-spacing: 0.22em;
+        text-indent: 0.22em;
+      }
+    }
+  </style>
 </head>
-<body>
-    <header class="site-header">
-        <a class="wordmark" href="./">Dastan Medetbekov<span aria-hidden="true">.</span></a>
-        <div class="header-meta">
-            <span id="post-count">Loading</span>
-            <label class="language-picker" for="language-select">Language</label>
-            <select id="language-select" aria-label="Filter posts by language"></select>
+<body class="relative w-full h-full flex flex-col justify-between items-center select-none overflow-hidden">
+
+  <!-- Interactive Midnight Blizzard & Desolate Forest Silhouette Canvas -->
+  <canvas id="blizzardCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- Drifting Cold Mist Layers -->
+  <div class="fog-container">
+    <div class="fog-layer"></div>
+    <div class="fog-layer fog-layer-2"></div>
+  </div>
+
+  <!-- Claustrophobic Darkness Vignette -->
+  <div class="vignette-layer"></div>
+
+  <!-- Film Grain -->
+  <div class="noise-overlay"></div>
+
+  <!-- Top Telemetry & Procedural Wind Audio Toggle -->
+  <header class="relative z-30 w-full max-w-5xl px-6 pt-6 sm:px-10 sm:pt-8 flex items-center justify-between text-[10px] sm:text-[11px] tracking-[0.28em] text-slate-400/60 uppercase fade-in-cold delay-1">
+    <!-- Left Live Cold Telemetry -->
+    <div class="flex items-center gap-2.5">
+      <span class="inline-block w-1.5 h-1.5 rounded-full bg-sky-300/40 animate-pulse"></span>
+      <span id="telemetryReadout" class="font-light text-slate-300/55">-26.4°C · WIND 42 KM/H</span>
+    </div>
+
+    <!-- Right Procedural Sound Toggle -->
+    <button
+      id="audioToggleBtn"
+      type="button"
+      aria-label="Toggle atmospheric cold wind sound"
+      class="group flex items-center gap-3 py-1.5 px-3 rounded-sm border border-slate-400/10 bg-slate-950/40 hover:border-sky-200/30 hover:text-sky-100/90 transition-all duration-300 cursor-pointer"
+    >
+      <div id="soundVisualizer" class="flex items-end gap-[2.5px] h-3">
+        <span class="sound-bar sound-bar-1 h-[3px]"></span>
+        <span class="sound-bar sound-bar-2 h-[3px]"></span>
+        <span class="sound-bar sound-bar-3 h-[3px]"></span>
+        <span class="sound-bar sound-bar-4 h-[3px]"></span>
+      </div>
+      <span id="audioStatusText" class="tracking-[0.25em] text-[10px] text-slate-400/70 group-hover:text-sky-100/90 transition-colors">
+        WIND // OFF
+      </span>
+    </button>
+  </header>
+
+  <!-- Centerpiece: Stark Identity & Social Portals -->
+  <main id="parallaxCore" class="relative z-30 w-full max-w-md px-6 flex flex-col items-center text-center my-auto">
+    
+    <!-- Minimalist Spectral Sigil / Lone Monolith Line -->
+    <div class="mb-7 flex flex-col items-center fade-in-cold delay-1">
+      <div class="w-[1px] h-12 bg-gradient-to-b from-transparent via-sky-200/35 to-transparent"></div>
+      <div class="w-1.5 h-1.5 rotate-45 border border-sky-200/40 mt-1 shadow-[0_0_12px_rgba(165,215,255,0.45)]"></div>
+    </div>
+
+    <!-- Main Name -->
+    <h1 class="title-serif text-2xl sm:text-3xl md:text-4xl font-normal uppercase tracking-[0.34em] leading-relaxed fade-in-cold delay-2">
+      Dastan<br class="sm:hidden" /> Medetbekov
+    </h1>
+
+    <!-- Whisper-quiet Atmospheric Divider -->
+    <p class="mt-3.5 mb-12 text-[10px] sm:text-[11px] tracking-[0.42em] uppercase text-slate-400/45 font-light fade-in-cold delay-2">
+      DEAD OF NIGHT &nbsp;·&nbsp; SOLITUDE
+    </p>
+
+    <!-- Portal Links Container (Strictly Telegram & YouTube) -->
+    <nav aria-label="Social Links" class="w-full flex flex-col gap-4 fade-in-cold delay-3">
+      
+      <!-- 1. TELEGRAM -->
+      <a
+        href="https://t.me/+V5nMzLdtmNIxNDUy"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="portal-link rounded-sm group"
+        data-portal="telegram"
+      >
+        <span class="corner-needle needle-tl"></span>
+        <span class="corner-needle needle-tr"></span>
+        <span class="corner-needle needle-bl"></span>
+        <span class="corner-needle needle-br"></span>
+
+        <div class="flex items-center gap-4">
+          <!-- Telegram Minimal Sharp SVG -->
+          <svg class="portal-icon w-5 h-5 text-slate-300/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21.5 3.5L2.5 11L9.5 13.8L18.5 6.5L11.8 15.2L11.5 20.5L15.2 16.8L19.5 20L21.5 3.5Z" />
+          </svg>
+          <span class="text-xs sm:text-sm tracking-[0.36em] uppercase text-slate-200/90 group-hover:text-white transition-colors">
+            Telegram
+          </span>
         </div>
-    </header>
-    <main>
-        <section class="intro" aria-labelledby="page-title">
-            <p class="kicker">Dastan Medetbekov's web journal</p>
-            <h1 id="page-title">Small notes,<br><em>kept carefully.</em></h1>
-        </section>
-        <section id="post-list" class="post-list" aria-live="polite"></section>
-        <article id="post-view" class="post-view" hidden>
-            <a class="back-link" href="./">&larr; All notes</a>
-            <div id="post-content"></div>
-        </article>
-        <p id="empty-state" class="empty-state" hidden>No notes in this language yet.</p>
-    </main>
-    <footer class="site-footer">Dastan Medetbekov. Hosted on GitHub Pages.</footer>
-    <script src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js" crossorigin="anonymous"></script>
-    <script src="system/app.js"></script>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[9px] tracking-[0.25em] text-slate-500/60 group-hover:text-sky-200/60 transition-colors hidden sm:inline">
+            ENTER
+          </span>
+          <svg class="portal-arrow w-4 h-4 text-slate-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </div>
+      </a>
+
+      <!-- 2. YOUTUBE -->
+      <a
+        href="https://www.youtube.com/@dastanmedetbekov"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="portal-link rounded-sm group"
+        data-portal="youtube"
+      >
+        <span class="corner-needle needle-tl"></span>
+        <span class="corner-needle needle-tr"></span>
+        <span class="corner-needle needle-bl"></span>
+        <span class="corner-needle needle-br"></span>
+
+        <div class="flex items-center gap-4">
+          <!-- YouTube Minimal Sharp SVG -->
+          <svg class="portal-icon w-5 h-5 text-slate-300/75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2.5" y="5" width="19" height="14" rx="3" />
+            <polygon points="10 9 15.5 12 10 15 10 9" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="text-xs sm:text-sm tracking-[0.36em] uppercase text-slate-200/90 group-hover:text-white transition-colors">
+            YouTube
+          </span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span class="text-[9px] tracking-[0.25em] text-slate-500/60 group-hover:text-sky-200/60 transition-colors hidden sm:inline">
+            WATCH
+          </span>
+          <svg class="portal-arrow w-4 h-4 text-slate-400/50" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7"></line>
+            <polyline points="7 7 17 7 17 17"></polyline>
+          </svg>
+        </div>
+      </a>
+
+    </nav>
+  </main>
+
+  <!-- Minimalist Footer: Midnight Clock & Isolation Coordinates -->
+  <footer class="relative z-30 w-full max-w-5xl px-6 pb-6 sm:px-10 sm:pb-8 flex items-center justify-between text-[10px] tracking-[0.28em] text-slate-500/45 uppercase fade-in-cold delay-4">
+    <span id="utcClock">00:00:00</span>
+    <span class="tracking-[0.35em]">NO ONE IS COMING</span>
+  </footer>
+
+  <!-- Interactive Blizzard, Desolate Silhouette & Procedural Web Audio Script -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ==========================================================================
+         1. BLIZZARD, LANTERN AURA & DESOLATE HORIZON CANVAS ENGINE
+         ========================================================================== */
+      const canvas = document.getElementById('blizzardCanvas');
+      const ctx = canvas.getContext('2d');
+      const parallaxCore = document.getElementById('parallaxCore');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      // Pointer / Lantern coordinates
+      const pointer = {
+        x: width * 0.5,
+        y: height * 0.5,
+        targetX: width * 0.5,
+        targetY: height * 0.5,
+        vx: 0,
+        vy: 0,
+        active: false
+      };
+
+      // Wind state
+      let baseWindX = -4.2;
+      let gustBoost = 0;
+      let targetGustBoost = 0;
+      let timeTick = 0;
+
+      // Snow particles across 3 depth layers + interactive burst shards
+      const snowParticles = [];
+      const burstShards = [];
+      const distantTrees = [];
+
+      function initCanvasSize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        generateDesolateTrees();
+      }
+
+      // Generate stark, dead barren winter trees along the bottom horizon
+      function generateDesolateTrees() {
+        distantTrees.length = 0;
+        const treeCount = Math.floor(width / 55) + 8;
+        for (let i = 0; i < treeCount; i++) {
+          const x = (i / (treeCount - 1)) * (width + 160) - 80 + (Math.random() - 0.5) * 45;
+          const treeHeight = 65 + Math.random() * 135;
+          const lean = -6 - Math.random() * 14; // Leaning with the bitter wind
+          const branches = [];
+          const branchCount = 3 + Math.floor(Math.random() * 4);
+          for (let b = 0; b < branchCount; b++) {
+            const ratio = 0.35 + (b / branchCount) * 0.55;
+            const dir = b % 2 === 0 ? -1 : 1;
+            branches.push({
+              ratio,
+              length: (12 + Math.random() * 24) * (1 - ratio * 0.4),
+              angle: dir * (0.4 + Math.random() * 0.5) - 0.18
+            });
+          }
+          distantTrees.push({
+            x,
+            height: treeHeight,
+            thickness: 1 + Math.random() * 1.6,
+            lean,
+            depth: 0.2 + Math.random() * 0.8,
+            branches
+          });
+        }
+      }
+
+      // Create layered snow particles
+      function createSnowParticles() {
+        snowParticles.length = 0;
+        const total = width < 640 ? 150 : 260;
+
+        for (let i = 0; i < total; i++) {
+          // Depth: 0.15 (far dust) to 1.0 (close streaking blizzard)
+          const depth = Math.pow(Math.random(), 1.6) * 0.88 + 0.12;
+          snowParticles.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            depth: depth,
+            radius: depth * 2.1 + 0.3,
+            speedX: (baseWindX * depth * (0.8 + Math.random() * 0.5)),
+            speedY: (1.2 + Math.random() * 1.8) * depth + 0.35,
+            alpha: (0.12 + depth * 0.55) * (0.65 + Math.random() * 0.35),
+            swirlOffset: Math.random() * Math.PI * 2,
+            swirlSpeed: 0.01 + Math.random() * 0.025
+          });
+        }
+      }
+
+      // Spawn crystalline ice shards when hovering a button
+      function emitFrostShards(rect) {
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const spawnX = rect.left + Math.random() * rect.width;
+          const spawnY = rect.top + (Math.random() < 0.5 ? 0 : rect.height);
+          burstShards.push({
+            x: spawnX,
+            y: spawnY,
+            vx: -2.5 - Math.random() * 4.5,
+            vy: (Math.random() - 0.5) * 2.2,
+            size: 1.2 + Math.random() * 2.2,
+            alpha: 0.75 + Math.random() * 0.25,
+            decay: 0.014 + Math.random() * 0.015
+          });
+        }
+      }
+
+      // Draw eerie desolate horizon and dead trees revealed subtly by the cold lantern
+      function renderDesolateLandscape() {
+        const horizonY = height + 10;
+
+        // Subtle cold moonlight/lantern glow behind the central axis
+        const lanternGrad = ctx.createRadialGradient(
+          pointer.x,
+          pointer.y,
+          10,
+          pointer.x,
+          pointer.y,
+          Math.max(width, height) * 0.42
+        );
+        lanternGrad.addColorStop(0, 'rgba(135, 182, 228, 0.065)');
+        lanternGrad.addColorStop(0.4, 'rgba(65, 100, 140, 0.025)');
+        lanternGrad.addColorStop(1, 'rgba(2, 4, 7, 0)');
+
+        ctx.fillStyle = lanternGrad;
+        ctx.fillRect(0, 0, width, height);
+
+        // Render silhouette trees along bottom edge
+        const swayBase = Math.sin(timeTick * 0.018) * (2.5 + gustBoost * 1.4);
+
+        for (let i = 0; i < distantTrees.length; i++) {
+          const t = distantTrees[i];
+          const parallaxX = (pointer.x - width * 0.5) * -0.018 * t.depth;
+          const baseX = t.x + parallaxX;
+          const baseY = horizonY;
+
+          // Calculate distance from cursor to faintly illuminate tree bark in the dark
+          const distToPointer = Math.hypot(baseX - pointer.x, (baseY - t.height * 0.5) - pointer.y);
+          const revealFactor = Math.max(0, 1 - distToPointer / 420);
+
+          const tipX = baseX + t.lean + swayBase * t.depth;
+          const tipY = baseY - t.height;
+
+          const strokeAlpha = 0.035 + revealFactor * 0.11 * t.depth;
+          ctx.strokeStyle = `rgba(150, 188, 225, ${strokeAlpha})`;
+          ctx.lineWidth = t.thickness * t.depth;
+          ctx.lineCap = 'round';
+
+          ctx.beginPath();
+          ctx.moveTo(baseX, baseY);
+          ctx.quadraticCurveTo(
+            baseX + t.lean * 0.35,
+            baseY - t.height * 0.5,
+            tipX,
+            tipY
+          );
+          ctx.stroke();
+
+          // Bare jagged branches
+          for (let b = 0; b < t.branches.length; b++) {
+            const br = t.branches[b];
+            const bx = baseX + (tipX - baseX) * br.ratio;
+            const by = baseY - t.height * br.ratio;
+            const endX = bx + Math.cos(br.angle - 1.57) * br.length + swayBase * 0.35;
+            const endY = by + Math.sin(br.angle - 1.57) * br.length;
+
+            ctx.lineWidth = Math.max(0.5, t.thickness * t.depth * 0.55);
+            ctx.beginPath();
+            ctx.moveTo(bx, by);
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Main animation loop
+      function animateBlizzard() {
+        timeTick++;
+
+        // Smooth pointer interpolation
+        const prevX = pointer.x;
+        const prevY = pointer.y;
+        pointer.x += (pointer.targetX - pointer.x) * 0.08;
+        pointer.y += (pointer.targetY - pointer.y) * 0.08;
+        pointer.vx = pointer.x - prevX;
+        pointer.vy = pointer.y - prevY;
+
+        // Smooth wind gust decay
+        targetGustBoost *= 0.96;
+        gustBoost += (targetGustBoost - gustBoost) * 0.08;
+
+        // Subtle natural wind oscillation
+        const naturalGust = Math.sin(timeTick * 0.008) * 1.1 + Math.cos(timeTick * 0.021) * 0.65;
+        const currentWindMultiplier = 1 + (naturalGust + gustBoost) * 0.28;
+
+        // Clear frame with deep abyssal black-blue
+        ctx.clearRect(0, 0, width, height);
+
+        // Draw background lantern & dead trees
+        renderDesolateLandscape();
+
+        // Update and draw snow particles
+        for (let i = 0; i < snowParticles.length; i++) {
+          const p = snowParticles[i];
+          p.swirlOffset += p.swirlSpeed;
+
+          // Repulsion / turbulence from pointer
+          const dx = p.x - pointer.x;
+          const dy = p.y - pointer.y;
+          const distSq = dx * dx + dy * dy;
+          let pushX = 0;
+          let pushY = 0;
+
+          if (distSq < 26000) {
+            const dist = Math.sqrt(distSq) || 1;
+            const force = (1 - dist / 161) * p.depth;
+            pushX = (dx / dist) * force * 2.2 + pointer.vx * 0.18 * force;
+            pushY = (dy / dist) * force * 2.2 + pointer.vy * 0.18 * force;
+          }
+
+          const vx = p.speedX * currentWindMultiplier + Math.cos(p.swirlOffset) * 0.45 * p.depth + pushX;
+          const vy = p.speedY + Math.sin(p.swirlOffset) * 0.3 * p.depth + pushY;
+
+          p.x += vx;
+          p.y += vy;
+
+          // Wrap around viewport seamlessly
+          if (p.x < -30) p.x = width + 25;
+          if (p.x > width + 30) p.x = -25;
+          if (p.y > height + 25) {
+            p.y = -20;
+            p.x = Math.random() * (width + 150);
+          }
+          if (p.y < -30) p.y = height + 20;
+
+          // Render motion-streaked snow flake
+          ctx.beginPath();
+          if (p.depth > 0.65) {
+            // Fast foreground ice streaks
+            ctx.strokeStyle = `rgba(218, 236, 255, ${p.alpha})`;
+            ctx.lineWidth = p.radius * 0.85;
+            ctx.lineCap = 'round';
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p.x - vx * 1.9, p.y - vy * 1.9);
+            ctx.stroke();
+          } else {
+            // Distant & mid-ground snow specks
+            ctx.fillStyle = `rgba(195, 222, 248, ${p.alpha})`;
+            ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        // Update and render interactive frost burst shards
+        for (let i = burstShards.length - 1; i >= 0; i--) {
+          const s = burstShards[i];
+          s.x += s.vx * currentWindMultiplier;
+          s.y += s.vy;
+          s.alpha -= s.decay;
+
+          if (s.alpha <= 0) {
+            burstShards.splice(i, 1);
+            continue;
+          }
+
+          ctx.strokeStyle = `rgba(220, 240, 255, ${s.alpha})`;
+          ctx.lineWidth = s.size * 0.7;
+          ctx.beginPath();
+          ctx.moveTo(s.x, s.y);
+          ctx.lineTo(s.x - s.vx * 1.8, s.y - s.vy * 1.8);
+          ctx.stroke();
+        }
+
+        requestAnimationFrame(animateBlizzard);
+      }
+
+      // Pointer & Touch Listeners
+      window.addEventListener('mousemove', (e) => {
+        pointer.targetX = e.clientX;
+        pointer.targetY = e.clientY;
+        pointer.active = true;
+
+        // Subtle 3D parallax on central content
+        if (parallaxCore && width > 768) {
+          const offsetX = ((e.clientX / width) - 0.5) * -10;
+          const offsetY = ((e.clientY / height) - 0.5) * -10;
+          parallaxCore.style.transform = `translate3d(${offsetX.toFixed(2)}px, ${offsetY.toFixed(2)}px, 0)`;
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          pointer.targetX = e.touches[0].clientX;
+          pointer.targetY = e.touches[0].clientY;
+          targetGustBoost = Math.min(targetGustBoost + 0.6, 5);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        initCanvasSize();
+        createSnowParticles();
+      });
+
+      /* ==========================================================================
+         2. PROCEDURAL WEB AUDIO ENGINE (HOWLING ARCTIC WIND & SUB-DRONE)
+         ========================================================================== */
+      let audioCtx = null;
+      let masterGain = null;
+      let windFilter1 = null;
+      let windFilter2 = null;
+      let isAudioPlaying = false;
+
+      const audioToggleBtn = document.getElementById('audioToggleBtn');
+      const audioStatusText = document.getElementById('audioStatusText');
+      const soundVisualizer = document.getElementById('soundVisualizer');
+
+      function initProceduralAudio() {
+        if (audioCtx) return;
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+
+        // Generate 5-second looping Pink/Brown Noise buffer for realistic wind
+        const bufferSize = audioCtx.sampleRate * 5;
+        const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          output[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.035;
+          b6 = white * 0.115926;
+        }
+
+        // Wind Layer 1: Low desolate howling cavity
+        const noiseSource1 = audioCtx.createBufferSource();
+        noiseSource1.buffer = noiseBuffer;
+        noiseSource1.loop = true;
+
+        windFilter1 = audioCtx.createBiquadFilter();
+        windFilter1.type = 'bandpass';
+        windFilter1.frequency.setValueAtTime(190, audioCtx.currentTime);
+        windFilter1.Q.setValueAtTime(4.5, audioCtx.currentTime);
+
+        // Slow LFO modulating Wind Layer 1 frequency
+        const lfo1 = audioCtx.createOscillator();
+        lfo1.type = 'sine';
+        lfo1.frequency.setValueAtTime(0.11, audioCtx.currentTime);
+        const lfo1Gain = audioCtx.createGain();
+        lfo1Gain.gain.setValueAtTime(95, audioCtx.currentTime);
+        lfo1.connect(lfo1Gain);
+        lfo1Gain.connect(windFilter1.frequency);
+
+        const windGain1 = audioCtx.createGain();
+        windGain1.gain.setValueAtTime(0.55, audioCtx.currentTime);
+
+        noiseSource1.connect(windFilter1);
+        windFilter1.connect(windGain1);
+        windGain1.connect(masterGain);
+
+        // Wind Layer 2: High whistling blizzard hiss
+        const noiseSource2 = audioCtx.createBufferSource();
+        noiseSource2.buffer = noiseBuffer;
+        noiseSource2.loop = true;
+
+        windFilter2 = audioCtx.createBiquadFilter();
+        windFilter2.type = 'bandpass';
+        windFilter2.frequency.setValueAtTime(520, audioCtx.currentTime);
+        windFilter2.Q.setValueAtTime(6.8, audioCtx.currentTime);
+
+        const lfo2 = audioCtx.createOscillator();
+        lfo2.type = 'sine';
+        lfo2.frequency.setValueAtTime(0.07, audioCtx.currentTime);
+        const lfo2Gain = audioCtx.createGain();
+        lfo2Gain.gain.setValueAtTime(220, audioCtx.currentTime);
+        lfo2.connect(lfo2Gain);
+        lfo2Gain.connect(windFilter2.frequency);
+
+        const windGain2 = audioCtx.createGain();
+        windGain2.gain.setValueAtTime(0.24, audioCtx.currentTime);
+
+        noiseSource2.connect(windFilter2);
+        windFilter2.connect(windGain2);
+        windGain2.connect(masterGain);
+
+        // Layer 3: Abyssal Sub-Bass Isolation Drone (55Hz + 55.4Hz binaural beat)
+        const subOsc1 = audioCtx.createOscillator();
+        const subOsc2 = audioCtx.createOscillator();
+        subOsc1.type = 'sine';
+        subOsc2.type = 'triangle';
+        subOsc1.frequency.setValueAtTime(52.0, audioCtx.currentTime);
+        subOsc2.frequency.setValueAtTime(52.35, audioCtx.currentTime);
+
+        const subFilter = audioCtx.createBiquadFilter();
+        subFilter.type = 'lowpass';
+        subFilter.frequency.setValueAtTime(95, audioCtx.currentTime);
+
+        const subGain = audioCtx.createGain();
+        subGain.gain.setValueAtTime(0.16, audioCtx.currentTime);
+
+        subOsc1.connect(subFilter);
+        subOsc2.connect(subFilter);
+        subFilter.connect(subGain);
+        subGain.connect(masterGain);
+
+        noiseSource1.start();
+        noiseSource2.start();
+        lfo1.start();
+        lfo2.start();
+        subOsc1.start();
+        subOsc2.start();
+      }
+
+      // Trigger an eerie wind surge + icy resonant chime when hovering over a portal link
+      function triggerHoverChillSound(freq = 680) {
+        if (!isAudioPlaying || !audioCtx) return;
+
+        const now = audioCtx.currentTime;
+
+        // Swell wind bandpass filter briefly
+        if (windFilter2) {
+          windFilter2.frequency.cancelScheduledValues(now);
+          windFilter2.frequency.setValueAtTime(windFilter2.frequency.value, now);
+          windFilter2.frequency.exponentialRampToValueAtTime(880, now + 0.35);
+          windFilter2.frequency.exponentialRampToValueAtTime(480, now + 1.8);
+        }
+
+        // Faint spectral glass resonance
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(freq * 0.985, now + 1.4);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.022, now + 0.06);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.45);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 1.5);
+      }
+
+      audioToggleBtn.addEventListener('click', () => {
+        initProceduralAudio();
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        const now = audioCtx.currentTime;
+        if (!isAudioPlaying) {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(Math.max(masterGain.gain.value, 0.001), now);
+          masterGain.gain.exponentialRampToValueAtTime(0.85, now + 1.2);
+          isAudioPlaying = true;
+          audioStatusText.textContent = 'WIND // ON';
+          soundVisualizer.classList.add('sound-active');
+          targetGustBoost = 4.0;
+        } else {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.6);
+          isAudioPlaying = false;
+          audioStatusText.textContent = 'WIND // OFF';
+          soundVisualizer.classList.remove('sound-active');
+        }
+      });
+
+      /* ==========================================================================
+         3. PORTAL LINK INTERACTIONS & COLD TELEMETRY UPDATES
+         ========================================================================== */
+      const portalLinks = document.querySelectorAll('.portal-link');
+      portalLinks.forEach((link) => {
+        link.addEventListener('mouseenter', () => {
+          targetGustBoost = 4.5;
+          const rect = link.getBoundingClientRect();
+          emitFrostShards(rect);
+
+          const type = link.getAttribute('data-portal');
+          triggerHoverChillSound(type === 'telegram' ? 740 : 587);
+        });
+      });
+
+      // Live Cold Telemetry & Midnight Clock
+      const telemetryReadout = document.getElementById('telemetryReadout');
+      const utcClock = document.getElementById('utcClock');
+
+      function updateTelemetry() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+        if (utcClock) {
+          utcClock.textContent = `${hh}:${mm}:${ss}`;
+        }
+
+        // Fluctuate sub-zero temperature & wind speed slightly
+        if (telemetryReadout && Math.random() < 0.45) {
+          const temp = (-26.1 - Math.random() * 1.8).toFixed(1);
+          const wind = Math.round(39 + Math.random() * 11 + gustBoost * 3);
+          telemetryReadout.textContent = `${temp}°C · WIND ${wind} KM/H`;
+        }
+      }
+
+      // Initialize everything on load
+      window.onload = function () {
+        initCanvasSize();
+        createSnowParticles();
+        updateTelemetry();
+        setInterval(updateTelemetry, 1000);
+        animateBlizzard();
+      };
+    })();
+  </script>
 </body>
 </html>
